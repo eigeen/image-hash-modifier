@@ -3,6 +3,8 @@ import { ref } from 'vue'
 import { appState, resetState, setError, clearError } from '../lib/appState'
 import { sha256 } from '../lib/hash'
 import { logger } from '../lib/logger'
+import { isPng } from '../lib/png'
+import { isJpeg } from '../lib/jpeg'
 
 const fileInputRef = ref<HTMLInputElement>()
 const isDragOver = ref(false)
@@ -18,6 +20,21 @@ function handleFileSelect(file: File) {
 
   resetState()
   processFile(file)
+}
+
+// 根据文件类型自动设置推荐的扰动策略
+function updateStrategyForFile(buffer: ArrayBuffer) {
+  if (isPng(buffer)) {
+    if (appState.strategy.kind !== 'png-metadata') {
+      appState.strategy = { kind: 'png-metadata', type: 'iTXt', size: 32 }
+      logger.info('自动切换到 PNG 元数据策略')
+    }
+  } else if (isJpeg(buffer)) {
+    if (appState.strategy.kind !== 'jpeg-metadata') {
+      appState.strategy = { kind: 'jpeg-metadata', marker: 'COM', size: 32 }
+      logger.info('自动切换到 JPEG 段策略')
+    }
+  }
 }
 
 function validateFile(file: File): boolean {
@@ -65,6 +82,9 @@ async function processFile(file: File) {
       originalHash,
       previewUrl,
     }
+
+    // 自动根据文件类型设置推荐的扰动策略
+    updateStrategyForFile(buffer)
 
     logger.info('文件信息设置完成')
   } catch (error) {

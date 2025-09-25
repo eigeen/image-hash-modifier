@@ -5,26 +5,14 @@ import { isPng } from '../lib/png'
 import { isJpeg } from '../lib/jpeg'
 import type { Strategy } from '../types/processor'
 
-// 根据文件类型检测推荐的策略
-const recommendedStrategy = computed(() => {
-  if (!appState.fileInfo) return null
-
-  if (isPng(appState.fileInfo.buffer)) {
-    return 'png-metadata'
-  } else if (isJpeg(appState.fileInfo.buffer)) {
-    return 'jpeg-metadata'
-  }
-  return null
-})
-
 // 可用的策略选项
 const strategyOptions = computed(() => {
   const options = []
 
   if (!appState.fileInfo) {
     return [
-      { value: 'png-metadata', label: 'PNG 元数据', description: '插入 iTXt/tEXt 块，保持像素不变', disabled: true },
-      { value: 'jpeg-metadata', label: 'JPEG 段', description: '插入 COM/APP 段，避开扫描数据', disabled: true },
+      { value: 'png-metadata', label: 'PNG 元数据', description: '插入 iTXt/tEXt 块', disabled: true },
+      { value: 'jpeg-metadata', label: 'JPEG 段', description: '插入 COM/APP 段', disabled: true },
     ]
   }
 
@@ -32,7 +20,7 @@ const strategyOptions = computed(() => {
     options.push({
       value: 'png-metadata',
       label: 'PNG 元数据 (推荐)',
-      description: '插入 iTXt/tEXt 块，保持像素不变',
+      description: '插入 iTXt/tEXt 块',
       disabled: false
     })
   }
@@ -41,7 +29,7 @@ const strategyOptions = computed(() => {
     options.push({
       value: 'jpeg-metadata',
       label: 'JPEG 段 (推荐)',
-      description: '插入 COM/APP 段，避开扫描数据',
+      description: '插入 COM/APP 段',
       disabled: false
     })
   }
@@ -49,8 +37,8 @@ const strategyOptions = computed(() => {
   // 备用像素扰动总是可用，但默认不启用
   options.push({
     value: 'fallback-pixel',
-    label: '像素扰动 (备用)',
-    description: '修改极少像素的低位，可能影响画质',
+    label: '像素扰动',
+    description: '修改极少像素的低位',
     disabled: false
   })
 
@@ -226,11 +214,6 @@ function updateSize(size: number) {
             </div>
           </div>
         </div>
-      </div>
-
-      <div class="text-xs opacity-60">
-        <p v-if="!appState.fileInfo">上传图片后可选择和配置扰动策略</p>
-        <p v-else>{{ recommendedStrategy === 'png-metadata' ? 'PNG 文件建议使用元数据策略' : 'JPEG 文件建议使用段注入策略' }}</p>
       </div>
     </div>
   </div>
