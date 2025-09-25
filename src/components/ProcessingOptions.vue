@@ -113,7 +113,7 @@ function updateSize(size: number) {
           v-for="option in strategyOptions"
           :key="option.value"
           :class="[
-            'rounded-lg border p-4 cursor-pointer transition-all',
+            'flex items-start gap-3 rounded-lg border p-4 cursor-pointer transition-all',
             option.disabled
               ? 'border-base-300 opacity-50 cursor-not-allowed'
               : appState.strategy.kind === option.value
@@ -127,12 +127,12 @@ function updateSize(size: number) {
             :value="option.value"
             :checked="appState.strategy.kind === option.value"
             :disabled="option.disabled"
-            class="radio radio-primary radio-sm"
+            class="radio radio-primary radio-sm mt-1"
             @change="updateStrategy(option.value as Strategy['kind'])"
           />
-          <div class="ml-3 inline-block">
+          <div class="flex-1 min-w-0">
             <h3 class="font-medium">{{ option.label }}</h3>
-            <p class="text-sm opacity-70">{{ option.description }}</p>
+            <p class="text-sm opacity-70 mt-1">{{ option.description }}</p>
           </div>
         </label>
       </div>
