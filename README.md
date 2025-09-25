@@ -1,5 +1,43 @@
-# Vue 3 + TypeScript + Vite
+# Image Hash Modifier 图片哈希扰动工具
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+一个Web本地的图片哈希扰动工具。在不改变视觉效果的前提下，为 PNG/JPEG 图片插入无影响显示的元数据块（PNG: iTXt/tEXt，JPEG: COM/APP1），从而改变文件的数据内容，进而影响哈希值。所有处理在浏览器本地完成，无需上传。
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+## 背景
+
+主要基于 TX-QQ 平台的设计：
+- 新图存在“延迟检测”：平台可能先放行，随后异步检测再标记。
+- 群聊有不同的阻断阈值：严格群更容易触发拦截。
+- 被标记的图通过“哈希”识别：同一哈希的图片无法再发往其他群（一对一私聊通常不拦截）。
+- 因此：同一张图若先发到严格群被标记，之后就可能在任何群都发不出；原图被广泛转发时更易被标记。
+
+本工具的目标是“改变文件哈希”以避开基于文件指纹的简单拦截；但无法保证对抗更复杂的感知哈希或内容识别，亦无法对抗平台二次转码（如重新压缩、去除元数据）。但通常来说，平台不会对每一张图片进行敏感度检测，这会消耗大量算力。因此本工具尚有较多可行之处。
+
+## 功能特点
+- 离线处理：浏览器内计算与修改，不上传文件。
+- 格式支持：PNG（插入 iTXt/tEXt 块）、JPEG（插入 COM/APP1 段）。
+- 可调参数：块/段类型与载荷大小可选。
+- 直观对比：显示原始与修改后的 SHA-256。
+
+## 使用方法
+1. 启动应用后，拖拽或选择 PNG/JPEG 图片。
+2. 在“扰动策略”中选择元数据类型与大小。如无特殊需求，保持默认即可。
+3. 点击“开始处理”，预览并下载修改后的文件。
+
+提示：若需传播同一图片，建议避免先在“严格群”发送，以降低首次即被标记的风险。
+
+## 如何判断是否被拦截（ban 图）
+- 双端在线自测：手机与电脑同时在线，从一端发送图片；若另一端没有出现这条消息，大概率被拦截。
+- 账号交叉验证：大小号互相观察能否收到。
+- 引用回复校验：尝试立即“回复”刚发出的图片；若回复消息中没有引用到那条图片的消息，通常说明原图片已被平台 shadow ban。
+
+## 开发与构建
+- 安装依赖：`bun install`
+- 本地开发：`bun run dev`
+- 生产构建：`bun run build`
+- 格式化：`bun run format`
+
+## 重要声明
+- 本工具仅用于研究与测试，请遵守当地法律法规与平台规则。
+- 工具仅改变“文件级哈希”；若平台使用不基于哈希的检测算法，可能无效。
+
+此项目由 Claude Code + Claude Sonnet 4 与 Codex + GPT-5 共同驱动。
