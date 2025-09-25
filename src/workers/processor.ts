@@ -1,18 +1,18 @@
 // 图像处理 Worker 主文件
 // 负责在后台线程中处理图像文件的哈希修改操作
 
-import { insertSegment, isJpeg } from '../lib/jpeg'
-import { insertChunk, isPng } from '../lib/png'
-import { randomBytes } from '../lib/random'
-import { sha256 } from '../lib/hash'
-import { createLogger } from '../lib/logger'
+import { insertSegment, isJpeg } from '@/lib/jpeg'
+import { insertChunk, isPng } from '@/lib/png'
+import { randomBytes } from '@/lib/random'
+import { sha256 } from '@/lib/hash'
+import { createLogger } from '@/lib/logger'
 import type {
   ProcessRequest,
   ProcessResult,
   Strategy,
   WorkerRequestMessage,
   WorkerResponseMessage,
-} from '../types/processor'
+} from '@/types/processor'
 
 // Worker 上下文引用
 const ctx = self as any

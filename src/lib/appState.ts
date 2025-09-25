@@ -2,7 +2,7 @@
 // 使用 Vue 的响应式系统管理整个应用的状态和数据流
 
 import { reactive } from 'vue'
-import type { ProcessResult, Strategy } from '../types/processor'
+import type { ProcessResult, Strategy } from '@/types/processor'
 
 /**
  * 文件信息接口

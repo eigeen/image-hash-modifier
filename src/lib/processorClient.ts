@@ -2,11 +2,11 @@
 // 提供与图像处理 Worker 通信的高级 API，封装了复杂的消息传递和 Promise 处理逻辑
 
 import { logger } from './logger'
-import type { ProcessRequest, ProcessResult } from '../types/processor'
+import type { ProcessRequest, ProcessResult } from '@/types/processor'
 import type {
   WorkerRequestMessage,
   WorkerResponseMessage,
-} from '../types/processor'
+} from '@/types/processor'
 
 /**
  * 等待中的请求接口
@@ -31,7 +31,7 @@ export class ProcessorClient {
 
     // 创建并启动 Worker，支持 ES 模块格式
     this.worker = new Worker(
-      new URL('../workers/processor.ts', import.meta.url),
+      new URL('@/workers/processor.ts', import.meta.url),
       {
         type: 'module',
       },
