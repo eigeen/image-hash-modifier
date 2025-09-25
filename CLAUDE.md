@@ -18,11 +18,8 @@
 
 **主要命令：**
 
-- `bun dev` - 启动开发服务器（Vite）
-- `bun build` - **始终使用此命令验证代码**（TypeScript 检查 + Vite 构建）
-- `bun preview` - 预览构建的静态文件
-
-**关键：** 按照项目指令要求，始终运行 `bun run build` 检查代码。
+- `bun run dev` - 启动开发服务器（Vite）
+- `bun run build` - **始终使用此命令验证代码**（TypeScript 检查 + Vite 构建）
 
 ## 技术栈与架构
 
