@@ -45,8 +45,8 @@ async function processImage() {
       () => processorClient.value!.process(request),
       {
         文件名: request.filename,
-        策略: request.strategy.kind
-      }
+        策略: request.strategy.kind,
+      },
     )
 
     appState.result = result
@@ -58,15 +58,17 @@ async function processImage() {
       logger.info('图像处理成功', {
         策略: result.strategyUsed,
         耗时ms: result.elapsedMs,
-        哈希改变: result.originalHash !== result.modifiedHash
+        哈希改变: result.originalHash !== result.modifiedHash,
       })
     }
   } catch (error) {
     logger.error('图像处理异常', error as Error, {
       文件名: request.filename,
-      策略: request.strategy.kind
+      策略: request.strategy.kind,
     })
-    setError('处理失败: ' + (error instanceof Error ? error.message : String(error)))
+    setError(
+      '处理失败: ' + (error instanceof Error ? error.message : String(error)),
+    )
   } finally {
     appState.processing = false
   }
@@ -80,11 +82,11 @@ function downloadResult() {
   logger.info('开始下载处理后的文件', {
     文件名: downloadFileName.value,
     文件大小: appState.result.file.byteLength,
-    策略: appState.result.strategyUsed
+    策略: appState.result.strategyUsed,
   })
 
   const blob = new Blob([appState.result.file], {
-    type: appState.fileInfo?.file.type || 'application/octet-stream'
+    type: appState.fileInfo?.file.type || 'application/octet-stream',
   })
   const url = URL.createObjectURL(blob)
 
@@ -116,15 +118,24 @@ function formatElapsedTime(ms: number): string {
         <h2 class="card-title text-lg font-semibold">处理结果</h2>
         <div class="flex gap-2">
           <button
-            :class="[
-              'btn btn-primary',
-              appState.processing ? 'loading' : ''
-            ]"
+            :class="['btn btn-primary', appState.processing ? 'loading' : '']"
             :disabled="!canProcess"
             @click="processImage"
           >
-            <svg v-if="!appState.processing" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            <svg
+              v-if="!appState.processing"
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M13 10V3L4 14h7v7l9-11h-7z"
+              />
             </svg>
             {{ appState.processing ? '处理中...' : '开始处理' }}
           </button>
@@ -134,8 +145,19 @@ function formatElapsedTime(ms: number): string {
             class="btn btn-success"
             @click="downloadResult"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+              />
             </svg>
             下载文件
           </button>
@@ -149,16 +171,31 @@ function formatElapsedTime(ms: number): string {
             'rounded border p-3',
             appState.fileInfo
               ? 'border-success/40 bg-success/5'
-              : 'border-base-300'
+              : 'border-base-300',
           ]"
         >
           <h3 class="font-medium flex items-center gap-2">
-            <svg v-if="appState.fileInfo" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-success" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            <svg
+              v-if="appState.fileInfo"
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-4 w-4 text-success"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
             </svg>
             原始 SHA-256
           </h3>
-          <p v-if="appState.fileInfo?.originalHash" class="font-mono text-xs mt-2 break-all">
+          <p
+            v-if="appState.fileInfo?.originalHash"
+            class="font-mono text-xs mt-2 break-all"
+          >
             {{ appState.fileInfo.originalHash }}
           </p>
           <p v-else class="opacity-70 mt-2">待计算</p>
@@ -169,16 +206,31 @@ function formatElapsedTime(ms: number): string {
             'rounded border p-3',
             appState.result?.ok
               ? 'border-primary/40 bg-primary/5'
-              : 'border-base-300'
+              : 'border-base-300',
           ]"
         >
           <h3 class="font-medium flex items-center gap-2">
-            <svg v-if="appState.result?.ok" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            <svg
+              v-if="appState.result?.ok"
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-4 w-4 text-primary"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
             </svg>
             修改后 SHA-256
           </h3>
-          <p v-if="appState.result?.ok" class="font-mono text-xs mt-2 break-all">
+          <p
+            v-if="appState.result?.ok"
+            class="font-mono text-xs mt-2 break-all"
+          >
             {{ appState.result.modifiedHash }}
           </p>
           <p v-else class="opacity-70 mt-2">待计算</p>
@@ -189,30 +241,65 @@ function formatElapsedTime(ms: number): string {
       <div v-if="appState.result" class="rounded-lg border p-4">
         <div v-if="appState.result.ok" class="space-y-2">
           <div class="flex items-center gap-2 text-success">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
             </svg>
             <span class="font-medium">处理成功</span>
           </div>
 
           <div class="text-sm space-y-1 opacity-80">
-            <p><span class="font-medium">策略:</span> {{ appState.result.strategyUsed }}</p>
-            <p><span class="font-medium">耗时:</span> {{ formatElapsedTime(appState.result.elapsedMs) }}</p>
+            <p>
+              <span class="font-medium">策略:</span>
+              {{ appState.result.strategyUsed }}
+            </p>
+            <p>
+              <span class="font-medium">耗时:</span>
+              {{ formatElapsedTime(appState.result.elapsedMs) }}
+            </p>
             <p v-if="appState.result.metadata">
               <span class="font-medium">详情:</span>
               <span v-if="'chunkType' in appState.result.metadata">
-                插入 {{ appState.result.metadata.chunkType }} 块，{{ appState.result.metadata.payloadLength }} 字节
+                插入 {{ appState.result.metadata.chunkType }} 块，{{
+                  appState.result.metadata.payloadLength
+                }}
+                字节
               </span>
               <span v-else-if="'marker' in appState.result.metadata">
-                插入段 0x{{ (appState.result.metadata['marker'] as number).toString(16).toUpperCase() }}，{{ appState.result.metadata.payloadLength }} 字节
+                插入段 0x{{
+                  (appState.result.metadata['marker'] as number)
+                    .toString(16)
+                    .toUpperCase()
+                }}，{{ appState.result.metadata.payloadLength }} 字节
               </span>
             </p>
           </div>
         </div>
 
         <div v-else class="flex items-center gap-2 text-error">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
+            />
           </svg>
           <span class="font-medium">处理失败: {{ appState.result.error }}</span>
         </div>

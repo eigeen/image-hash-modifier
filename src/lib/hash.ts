@@ -2,7 +2,9 @@
 // 提供基于 Web Crypto API 的安全哈希计算功能
 
 // 预生成的十六进制转换表，优化性能
-const HEX_TABLE = Array.from({ length: 256 }, (_, i) => i.toString(16).padStart(2, '0'))
+const HEX_TABLE = Array.from({ length: 256 }, (_, i) =>
+  i.toString(16).padStart(2, '0'),
+)
 
 /**
  * 计算数据的 SHA-256 哈希值

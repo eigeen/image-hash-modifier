@@ -11,8 +11,18 @@ const strategyOptions = computed(() => {
 
   if (!appState.fileInfo) {
     return [
-      { value: 'png-metadata', label: 'PNG 元数据', description: '插入 iTXt/tEXt 块', disabled: true },
-      { value: 'jpeg-metadata', label: 'JPEG 段', description: '插入 COM/APP 段', disabled: true },
+      {
+        value: 'png-metadata',
+        label: 'PNG 元数据',
+        description: '插入 iTXt/tEXt 块',
+        disabled: true,
+      },
+      {
+        value: 'jpeg-metadata',
+        label: 'JPEG 段',
+        description: '插入 COM/APP 段',
+        disabled: true,
+      },
     ]
   }
 
@@ -21,7 +31,7 @@ const strategyOptions = computed(() => {
       value: 'png-metadata',
       label: 'PNG 元数据 (推荐)',
       description: '插入 iTXt/tEXt 块',
-      disabled: false
+      disabled: false,
     })
   }
 
@@ -30,7 +40,7 @@ const strategyOptions = computed(() => {
       value: 'jpeg-metadata',
       label: 'JPEG 段 (推荐)',
       description: '插入 COM/APP 段',
-      disabled: false
+      disabled: false,
     })
   }
 
@@ -39,7 +49,7 @@ const strategyOptions = computed(() => {
     value: 'fallback-pixel',
     label: '像素扰动',
     description: '修改极少像素的低位',
-    disabled: false
+    disabled: false,
   })
 
   return options
@@ -50,12 +60,12 @@ const currentStrategyConfig = computed(() => {
   if (appState.strategy.kind === 'png-metadata') {
     return {
       typeOptions: ['iTXt', 'tEXt'],
-      sizeRange: { min: 16, max: 128, default: 32 }
+      sizeRange: { min: 16, max: 128, default: 32 },
     }
   } else if (appState.strategy.kind === 'jpeg-metadata') {
     return {
       markerOptions: ['COM', 'APP1'],
-      sizeRange: { min: 16, max: 128, default: 32 }
+      sizeRange: { min: 16, max: 128, default: 32 },
     }
   }
   return null
@@ -108,7 +118,7 @@ function updateSize(size: number) {
               ? 'border-base-300 opacity-50 cursor-not-allowed'
               : appState.strategy.kind === option.value
                 ? 'border-primary bg-primary/10'
-                : 'border-base-300 hover:border-primary/60'
+                : 'border-base-300 hover:border-primary/60',
           ]"
         >
           <input
@@ -119,7 +129,7 @@ function updateSize(size: number) {
             :disabled="option.disabled"
             class="radio radio-primary radio-sm"
             @change="updateStrategy(option.value as Strategy['kind'])"
-          >
+          />
           <div class="ml-3 inline-block">
             <h3 class="font-medium">{{ option.label }}</h3>
             <p class="text-sm opacity-70">{{ option.description }}</p>
@@ -128,7 +138,10 @@ function updateSize(size: number) {
       </div>
 
       <!-- 策略详细配置 -->
-      <div v-if="currentStrategyConfig && appState.fileInfo" class="rounded-lg border border-primary/20 bg-primary/5 p-4">
+      <div
+        v-if="currentStrategyConfig && appState.fileInfo"
+        class="rounded-lg border border-primary/20 bg-primary/5 p-4"
+      >
         <h3 class="font-medium mb-3">策略配置</h3>
 
         <!-- PNG 配置 -->
@@ -145,7 +158,7 @@ function updateSize(size: number) {
                   'btn btn-sm',
                   appState.strategy.type === type
                     ? 'btn-primary'
-                    : 'btn-outline btn-primary'
+                    : 'btn-outline btn-primary',
                 ]"
                 @click="updatePngType(type as 'iTXt' | 'tEXt')"
               >
@@ -156,16 +169,23 @@ function updateSize(size: number) {
 
           <div>
             <label class="label">
-              <span class="label-text font-medium">数据大小: {{ appState.strategy.size || 32 }} 字节</span>
+              <span class="label-text font-medium"
+                >数据大小: {{ appState.strategy.size || 32 }} 字节</span
+              >
             </label>
             <input
               type="range"
               class="range range-primary range-sm"
               :min="currentStrategyConfig.sizeRange.min"
               :max="currentStrategyConfig.sizeRange.max"
-              :value="appState.strategy.size || currentStrategyConfig.sizeRange.default"
-              @input="updateSize(Number(($event.target as HTMLInputElement).value))"
-            >
+              :value="
+                appState.strategy.size ||
+                currentStrategyConfig.sizeRange.default
+              "
+              @input="
+                updateSize(Number(($event.target as HTMLInputElement).value))
+              "
+            />
             <div class="w-full flex justify-between text-xs px-2 opacity-60">
               <span>{{ currentStrategyConfig.sizeRange.min }}</span>
               <span>{{ currentStrategyConfig.sizeRange.max }}</span>
@@ -174,7 +194,10 @@ function updateSize(size: number) {
         </div>
 
         <!-- JPEG 配置 -->
-        <div v-if="appState.strategy.kind === 'jpeg-metadata'" class="space-y-3">
+        <div
+          v-if="appState.strategy.kind === 'jpeg-metadata'"
+          class="space-y-3"
+        >
           <div>
             <label class="label">
               <span class="label-text font-medium">段类型</span>
@@ -187,7 +210,7 @@ function updateSize(size: number) {
                   'btn btn-sm',
                   appState.strategy.marker === marker
                     ? 'btn-primary'
-                    : 'btn-outline btn-primary'
+                    : 'btn-outline btn-primary',
                 ]"
                 @click="updateJpegMarker(marker as 'COM' | 'APP1')"
               >
@@ -198,16 +221,23 @@ function updateSize(size: number) {
 
           <div>
             <label class="label">
-              <span class="label-text font-medium">数据大小: {{ appState.strategy.size || 32 }} 字节</span>
+              <span class="label-text font-medium"
+                >数据大小: {{ appState.strategy.size || 32 }} 字节</span
+              >
             </label>
             <input
               type="range"
               class="range range-primary range-sm"
               :min="currentStrategyConfig.sizeRange.min"
               :max="currentStrategyConfig.sizeRange.max"
-              :value="appState.strategy.size || currentStrategyConfig.sizeRange.default"
-              @input="updateSize(Number(($event.target as HTMLInputElement).value))"
-            >
+              :value="
+                appState.strategy.size ||
+                currentStrategyConfig.sizeRange.default
+              "
+              @input="
+                updateSize(Number(($event.target as HTMLInputElement).value))
+              "
+            />
             <div class="w-full flex justify-between text-xs px-2 opacity-60">
               <span>{{ currentStrategyConfig.sizeRange.min }}</span>
               <span>{{ currentStrategyConfig.sizeRange.max }}</span>

@@ -35,7 +35,7 @@ ctx.onmessage = async (event: MessageEvent<WorkerRequestMessage>) => {
     logger.info('开始处理图像文件', {
       文件名: request.filename,
       文件大小: request.file.byteLength,
-      策略: request.strategy.kind
+      策略: request.strategy.kind,
     })
 
     // 计算原始文件的 SHA-256 哈希值
@@ -58,7 +58,7 @@ ctx.onmessage = async (event: MessageEvent<WorkerRequestMessage>) => {
 
     logger.info('文件处理完成', {
       成功: result.ok,
-      耗时ms: performance.now() - started
+      耗时ms: performance.now() - started,
     })
 
     ctx.postMessage(response, transfer)
@@ -68,7 +68,7 @@ ctx.onmessage = async (event: MessageEvent<WorkerRequestMessage>) => {
     logger.error('文件处理失败', error as Error, {
       文件名: request.filename,
       策略: request.strategy.kind,
-      耗时ms: performance.now() - started
+      耗时ms: performance.now() - started,
     })
 
     const response: WorkerResponseMessage = {
@@ -94,7 +94,7 @@ ctx.onmessage = async (event: MessageEvent<WorkerRequestMessage>) => {
 async function processFile(
   request: ProcessRequest,
   originalHash: string,
-  started: number
+  started: number,
 ): Promise<ProcessResult> {
   const fileBuffer = request.file
 
@@ -105,7 +105,7 @@ async function processFile(
   if (!strategy) {
     logger.warn('未找到适用的扰动策略', {
       文件大小: fileBuffer.byteLength,
-      请求策略: request.strategy.kind
+      请求策略: request.strategy.kind,
     })
     return {
       ok: false,
@@ -129,7 +129,8 @@ async function processFile(
     const size = strategy.size ?? 32
 
     // 构建相应格式的载荷数据
-    const payload = type === 'iTXt' ? buildITXtPayload(size) : buildTEXtPayload(size)
+    const payload =
+      type === 'iTXt' ? buildITXtPayload(size) : buildTEXtPayload(size)
 
     // 在 IEND 块之前插入新的数据块
     const modifiedBuffer = insertChunk(fileBuffer, type, payload)
@@ -140,7 +141,7 @@ async function processFile(
       块类型: type,
       载荷长度: payload.length,
       原始哈希: originalHash.slice(0, 16) + '...',
-      修改后哈希: modifiedHash.slice(0, 16) + '...'
+      修改后哈希: modifiedHash.slice(0, 16) + '...',
     })
 
     return {
@@ -184,7 +185,7 @@ async function processFile(
       段类型: strategyName,
       载荷长度: payload.length,
       原始哈希: originalHash.slice(0, 16) + '...',
-      修改后哈希: modifiedHash.slice(0, 16) + '...'
+      修改后哈希: modifiedHash.slice(0, 16) + '...',
     })
 
     return {
@@ -218,11 +219,14 @@ async function processFile(
  */
 function chooseStrategy(
   fileBuffer: ArrayBuffer,
-  requested: Strategy
+  requested: Strategy,
 ): Strategy | null {
   // PNG 文件：优先使用元数据策略，保持像素完整性
   if (isPng(fileBuffer)) {
-    if (requested.kind === 'png-metadata' || requested.kind === 'fallback-pixel') {
+    if (
+      requested.kind === 'png-metadata' ||
+      requested.kind === 'fallback-pixel'
+    ) {
       return requested
     }
     return { kind: 'png-metadata' }
@@ -230,7 +234,10 @@ function chooseStrategy(
 
   // JPEG 文件：优先使用段注入策略，避开图像数据
   if (isJpeg(fileBuffer)) {
-    if (requested.kind === 'jpeg-metadata' || requested.kind === 'fallback-pixel') {
+    if (
+      requested.kind === 'jpeg-metadata' ||
+      requested.kind === 'fallback-pixel'
+    ) {
       return requested
     }
     return { kind: 'jpeg-metadata' }

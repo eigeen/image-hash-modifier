@@ -21,15 +21,17 @@ function readUint32BE(view: Uint8Array, offset: number): number {
   const byte2 = view[offset + 1]
   const byte3 = view[offset + 2]
   const byte4 = view[offset + 3]
-  if (byte1 === undefined || byte2 === undefined || byte3 === undefined || byte4 === undefined) {
-    throw new Error(`Invalid offset ${offset} for array of length ${view.length}`)
+  if (
+    byte1 === undefined ||
+    byte2 === undefined ||
+    byte3 === undefined ||
+    byte4 === undefined
+  ) {
+    throw new Error(
+      `Invalid offset ${offset} for array of length ${view.length}`,
+    )
   }
-  return (
-    (byte1 << 24) |
-    (byte2 << 16) |
-    (byte3 << 8) |
-    byte4
-  ) >>> 0 // >>> 0 确保结果为无符号 32 位整数
+  return ((byte1 << 24) | (byte2 << 16) | (byte3 << 8) | byte4) >>> 0 // >>> 0 确保结果为无符号 32 位整数
 }
 
 /**
@@ -82,7 +84,11 @@ function encodeChunkType(type: string): Uint8Array {
  * @param target - 目标块类型的字节表示
  * @returns boolean - 是否匹配
  */
-function chunkTypeEquals(view: Uint8Array, offset: number, target: Uint8Array): boolean {
+function chunkTypeEquals(
+  view: Uint8Array,
+  offset: number,
+  target: Uint8Array,
+): boolean {
   for (let i = 0; i < target.length; i++) {
     if (view[offset + i] !== target[i]) {
       return false
@@ -131,7 +137,7 @@ export function isPng(buf: ArrayBuffer): boolean {
 export function insertChunk(
   buf: ArrayBuffer,
   type: string,
-  data: Uint8Array
+  data: Uint8Array,
 ): ArrayBuffer {
   if (!isPng(buf)) {
     throw new Error('文件不是合法 PNG')

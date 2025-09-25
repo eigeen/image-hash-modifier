@@ -19,18 +19,18 @@ const strategyInfo = computed(() => {
   if (strategy.kind === 'png-metadata') {
     return {
       type: 'PNG 元数据',
-      details: `插入 ${strategy.type || 'iTXt'} 块，${strategy.size || 32} 字节`
+      details: `插入 ${strategy.type || 'iTXt'} 块，${strategy.size || 32} 字节`,
     }
   }
   if (strategy.kind === 'jpeg-metadata') {
     return {
       type: 'JPEG 段',
-      details: `插入 ${strategy.marker || 'COM'} 段，${strategy.size || 32} 字节`
+      details: `插入 ${strategy.marker || 'COM'} 段，${strategy.size || 32} 字节`,
     }
   }
   return {
     type: '像素扰动',
-    details: '最小 LSB 修改'
+    details: '最小 LSB 修改',
   }
 })
 </script>
@@ -46,7 +46,7 @@ const strategyInfo = computed(() => {
           'flex aspect-square items-center justify-center overflow-hidden rounded-lg border transition-all',
           appState.fileInfo
             ? 'border-base-300 bg-base-100'
-            : 'border-base-300 bg-base-200/60'
+            : 'border-base-300 bg-base-200/60',
         ]"
       >
         <img
@@ -63,14 +63,24 @@ const strategyInfo = computed(() => {
         <div
           :class="[
             'rounded border p-3 transition-all',
-            imageInfo
-              ? 'border-success/40 bg-success/5'
-              : 'border-base-300'
+            imageInfo ? 'border-success/40 bg-success/5' : 'border-base-300',
           ]"
         >
           <h3 class="font-medium flex items-center gap-2">
-            <svg v-if="imageInfo" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-success" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            <svg
+              v-if="imageInfo"
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-4 w-4 text-success"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
             </svg>
             原始文件信息
           </h3>

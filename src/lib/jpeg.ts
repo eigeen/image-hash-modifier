@@ -2,9 +2,9 @@
 // 提供 JPEG 文件检测和段插入功能，用于在不影响图像显示的前提下修改文件哈希
 
 // JPEG 段标记常量
-const SOI = 0xffd8  // Start Of Image - 图像开始标记
-const SOS = 0xffda  // Start Of Scan - 扫描数据开始标记
-const EOI = 0xffd9  // End Of Image - 图像结束标记
+const SOI = 0xffd8 // Start Of Image - 图像开始标记
+const SOS = 0xffda // Start Of Scan - 扫描数据开始标记
+const EOI = 0xffd9 // End Of Image - 图像结束标记
 
 /**
  * 以大端序读取 16 位无符号整数
@@ -18,7 +18,9 @@ function readUint16BE(view: Uint8Array, offset: number): number {
   const byte1 = view[offset]
   const byte2 = view[offset + 1]
   if (byte1 === undefined || byte2 === undefined) {
-    throw new Error(`Invalid offset ${offset} for array of length ${view.length}`)
+    throw new Error(
+      `Invalid offset ${offset} for array of length ${view.length}`,
+    )
   }
   return ((byte1 << 8) | byte2) >>> 0
 }
@@ -48,7 +50,9 @@ function readMarker(view: Uint8Array, offset: number): number {
   const byte1 = view[offset]
   const byte2 = view[offset + 1]
   if (byte1 === undefined || byte2 === undefined) {
-    throw new Error(`Invalid offset ${offset} for array of length ${view.length}`)
+    throw new Error(
+      `Invalid offset ${offset} for array of length ${view.length}`,
+    )
   }
   return ((byte1 << 8) | byte2) >>> 0
 }
@@ -87,7 +91,7 @@ export function isJpeg(buf: ArrayBuffer): boolean {
 export function insertSegment(
   buf: ArrayBuffer,
   marker: 0xfffe | 0xffe1,
-  payload: Uint8Array
+  payload: Uint8Array,
 ): ArrayBuffer {
   if (!isJpeg(buf)) {
     throw new Error('文件不是合法 JPEG')

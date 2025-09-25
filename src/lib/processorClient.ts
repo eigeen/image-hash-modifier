@@ -3,7 +3,10 @@
 
 import { logger } from './logger'
 import type { ProcessRequest, ProcessResult } from '../types/processor'
-import type { WorkerRequestMessage, WorkerResponseMessage } from '../types/processor'
+import type {
+  WorkerRequestMessage,
+  WorkerResponseMessage,
+} from '../types/processor'
 
 /**
  * 等待中的请求接口
@@ -20,16 +23,19 @@ interface PendingRequest {
  */
 export class ProcessorClient {
   private worker: Worker
-  private pending = new Map<string, PendingRequest>()  // 跟踪等待响应的请求
-  private seq = 0  // 请求序列号生成器
+  private pending = new Map<string, PendingRequest>() // 跟踪等待响应的请求
+  private seq = 0 // 请求序列号生成器
 
   constructor() {
     logger.debug('ProcessorClient 初始化中')
 
     // 创建并启动 Worker，支持 ES 模块格式
-    this.worker = new Worker(new URL('../workers/processor.ts', import.meta.url), {
-      type: 'module',
-    })
+    this.worker = new Worker(
+      new URL('../workers/processor.ts', import.meta.url),
+      {
+        type: 'module',
+      },
+    )
 
     // 绑定 Worker 事件监听器
     this.worker.addEventListener('message', this.handleMessage)
@@ -53,7 +59,7 @@ export class ProcessorClient {
     const cloneableRequest: ProcessRequest = {
       file: request.file, // ArrayBuffer 是可克隆的
       filename: request.filename, // string 是可克隆的
-      strategy: { ...request.strategy } // 深拷贝策略对象确保可克隆
+      strategy: { ...request.strategy }, // 深拷贝策略对象确保可克隆
     }
 
     const message: WorkerRequestMessage = { id, request: cloneableRequest }
@@ -61,7 +67,7 @@ export class ProcessorClient {
     logger.debug('发送处理请求给 Worker', {
       请求ID: id,
       文件名: cloneableRequest.filename,
-      策略: cloneableRequest.strategy.kind
+      策略: cloneableRequest.strategy.kind,
     })
 
     return new Promise<ProcessResult>((resolve, reject) => {
@@ -85,7 +91,7 @@ export class ProcessorClient {
   terminate() {
     const pendingCount = this.pending.size
     logger.info('ProcessorClient 正在终止', {
-      等待中请求数: pendingCount
+      等待中请求数: pendingCount,
     })
 
     this.worker.removeEventListener('message', this.handleMessage)
@@ -112,7 +118,7 @@ export class ProcessorClient {
     logger.debug('收到 Worker 响应', {
       请求ID: id,
       成功: result.ok,
-      耗时ms: result.ok ? result.elapsedMs : undefined
+      耗时ms: result.ok ? result.elapsedMs : undefined,
     })
 
     this.pending.delete(id)
@@ -127,7 +133,7 @@ export class ProcessorClient {
     const pendingCount = this.pending.size
     logger.error('Worker 发生错误', error.error, {
       错误消息: error.message,
-      影响请求数: pendingCount
+      影响请求数: pendingCount,
     })
 
     for (const [, pending] of this.pending) {

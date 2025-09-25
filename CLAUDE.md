@@ -7,6 +7,7 @@
 这是一个**纯前端图片哈希修改器**工具，对本地图片进行最小化、可控的修改来改变文件哈希值，同时保持视觉质量。应用程序完全在浏览器中运行，无需服务器依赖。
 
 **核心功能：**
+
 - 通过元数据块插入（iTXt/tEXt）修改 PNG 哈希
 - 通过段插入（COM/APP1）修改 JPEG 哈希
 - 使用浏览器原生 SubtleCrypto 计算 SHA-256 哈希
@@ -16,6 +17,7 @@
 ## 开发命令
 
 **主要命令：**
+
 - `bun dev` - 启动开发服务器（Vite）
 - `bun build` - **始终使用此命令验证代码**（TypeScript 检查 + Vite 构建）
 - `bun preview` - 预览构建的静态文件
@@ -30,6 +32,7 @@
 **包管理器：** Bun（通过 Git Bash 在 Windows 环境中使用）
 
 **核心架构：**
+
 ```
 src/
 ├── components/     # Vue 组件（PascalCase 命名）
@@ -42,6 +45,7 @@ src/
 ## 代码规范
 
 **命名规范：**
+
 - 函数：`camelCase`（如 handleFileSelect, validateFile）
 - 常量：`SCREAMING_SNAKE_CASE`（如 MAX_FILE_SIZE, SUPPORTED_TYPES）
 - 类型：`PascalCase`（如 Strategy, ProcessRequest）
@@ -56,16 +60,19 @@ src/
 ## 核心处理逻辑
 
 **PNG 处理 (`src/lib/png.ts`)：**
+
 - 通过签名验证检测 PNG
 - 在 IEND 块前插入自定义块（iTXt）
 - 计算 CRC32 校验和确保块完整性
 
 **JPEG 处理 (`src/lib/jpeg.ts`)：**
+
 - 解析 JPEG 段结构
 - 在 SOS 前插入元数据段（COM/APP1）
 - 维护图像压缩数据完整性
 
 **Web Worker (`src/workers/processor.ts`)：**
+
 - 处理二进制解析和修改
 - 防止处理过程中 UI 线程阻塞
 - 向主线程返回修改后的 ArrayBuffer

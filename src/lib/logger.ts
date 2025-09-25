@@ -12,7 +12,7 @@ export const LogLevel = {
   ERROR: 3,
 } as const
 
-export type LogLevel = typeof LogLevel[keyof typeof LogLevel]
+export type LogLevel = (typeof LogLevel)[keyof typeof LogLevel]
 
 /**
  * 日志条目接口
@@ -99,7 +99,7 @@ class Logger {
     level: LogLevel,
     message: string,
     context?: Record<string, any>,
-    error?: Error
+    error?: Error,
   ): void {
     // 过滤低于配置级别的日志
     if (level < this.config.level) {
@@ -132,7 +132,10 @@ class Logger {
    */
   private outputToConsole(entry: LogEntry): void {
     const { timestamp, level, message, context, error } = entry
-    const levelName = Object.keys(LogLevel).find(key => LogLevel[key as keyof typeof LogLevel] === level) || 'UNKNOWN'
+    const levelName =
+      Object.keys(LogLevel).find(
+        (key) => LogLevel[key as keyof typeof LogLevel] === level,
+      ) || 'UNKNOWN'
     const prefix = `[${timestamp}] [${levelName}]`
 
     const args: any[] = [prefix, message]
@@ -204,7 +207,7 @@ export function createLogger(config?: Partial<LoggerConfig>): Logger {
 export function withTiming<T>(
   operation: string,
   fn: () => T | Promise<T>,
-  context?: Record<string, any>
+  context?: Record<string, any>,
 ): T | Promise<T> {
   const start = performance.now()
   logger.debug(`开始执行: ${operation}`, context)
@@ -218,7 +221,7 @@ export function withTiming<T>(
           const elapsed = performance.now() - start
           logger.info(`完成执行: ${operation}`, {
             ...context,
-            耗时ms: elapsed.toFixed(2)
+            耗时ms: elapsed.toFixed(2),
           })
           return value
         },
@@ -226,16 +229,16 @@ export function withTiming<T>(
           const elapsed = performance.now() - start
           logger.error(`执行失败: ${operation}`, error, {
             ...context,
-            耗时ms: elapsed.toFixed(2)
+            耗时ms: elapsed.toFixed(2),
           })
           throw error
-        }
+        },
       )
     } else {
       const elapsed = performance.now() - start
       logger.info(`完成执行: ${operation}`, {
         ...context,
-        耗时ms: elapsed.toFixed(2)
+        耗时ms: elapsed.toFixed(2),
       })
       return result
     }
@@ -243,7 +246,7 @@ export function withTiming<T>(
     const elapsed = performance.now() - start
     logger.error(`执行失败: ${operation}`, error as Error, {
       ...context,
-      耗时ms: elapsed.toFixed(2)
+      耗时ms: elapsed.toFixed(2),
     })
     throw error
   }

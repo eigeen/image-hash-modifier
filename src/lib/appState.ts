@@ -9,10 +9,10 @@ import type { ProcessResult, Strategy } from '../types/processor'
  * 包含上传文件的所有相关信息
  */
 export interface FileInfo {
-  file: File              // 原始文件对象
-  buffer: ArrayBuffer     // 文件的二进制数据
-  originalHash?: string   // 原始文件的 SHA-256 哈希值
-  previewUrl?: string     // 用于预览的 Blob URL
+  file: File // 原始文件对象
+  buffer: ArrayBuffer // 文件的二进制数据
+  originalHash?: string // 原始文件的 SHA-256 哈希值
+  previewUrl?: string // 用于预览的 Blob URL
 }
 
 /**
