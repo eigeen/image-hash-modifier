@@ -1,30 +1,27 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
+import AppHeader from './components/AppHeader.vue'
+import FileInputPanel from './components/FileInputPanel.vue'
+import ProcessingOptions from './components/ProcessingOptions.vue'
+import PreviewPane from './components/PreviewPane.vue'
+import ResultPane from './components/ResultPane.vue'
 </script>
 
 <template>
-  <div>
-    <a href="https://vite.dev" target="_blank">
-      <img src="/vite.svg" class="logo" alt="Vite logo" />
-    </a>
-    <a href="https://vuejs.org/" target="_blank">
-      <img src="./assets/vue.svg" class="logo vue" alt="Vue logo" />
-    </a>
+  <div class="min-h-screen bg-base-200 text-base-content">
+    <AppHeader />
+    <main class="mx-auto max-w-6xl px-4 pb-16">
+      <div
+        class="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:items-start"
+      >
+        <section class="space-y-6">
+          <FileInputPanel />
+          <ProcessingOptions />
+        </section>
+        <section class="space-y-6">
+          <PreviewPane />
+          <ResultPane />
+        </section>
+      </div>
+    </main>
   </div>
-  <HelloWorld msg="Vite + Vue" />
 </template>
-
-<style scoped>
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.vue:hover {
-  filter: drop-shadow(0 0 2em #42b883aa);
-}
-</style>
